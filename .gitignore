@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.pnpm-store/
+备份/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+vite.config.js
+vite.config.d.ts
