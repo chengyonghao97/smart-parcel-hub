@@ -4623,3 +4623,542 @@ body {
   .four-field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .personal-parcel-hub { grid-template-columns: 0.9fr 1.1fr; gap: 36px; padding-inline: 40px; }
 }
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .app-shell {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+    background-attachment: scroll;
+  }
+
+  .web-header {
+    height: 64px;
+  }
+
+  .v2-header-inner {
+    width: 100%;
+    height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .web-brand {
+    min-width: 0;
+    height: 40px;
+  }
+
+  .brand-glyph {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+    font-size: 11px;
+  }
+
+  .web-brand h4.ant-typography {
+    overflow: hidden;
+    max-width: 86px;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .role-switcher {
+    min-width: 0;
+    padding: 2px;
+  }
+
+  .role-switcher .ant-segmented-item {
+    min-width: 0;
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+
+  .v2-top-menu,
+  .notification-trigger,
+  .v2-header-actions > .ant-space-item:first-child,
+  .v2-header-actions > .ant-dropdown-trigger:first-child,
+  .v2-header-actions .user-meta {
+    display: none !important;
+  }
+
+  .v2-header-actions {
+    display: flex;
+    width: 34px;
+    gap: 0 !important;
+  }
+
+  .v2-header-actions .account-trigger {
+    width: 34px;
+    min-width: 34px;
+  }
+
+  .v2-header-actions .ant-avatar {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    left: 10px;
+    z-index: 120;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 58px;
+    padding: 5px;
+    background: rgba(13, 31, 43, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 16px 38px rgba(5, 18, 27, 0.3);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-bottom-nav button {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px 2px;
+    color: rgba(255, 255, 255, 0.62);
+    background: transparent;
+    border: 0;
+    border-radius: 11px;
+    font-size: 17px;
+  }
+
+  .mobile-bottom-nav button span:last-child {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 10px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-bottom-nav button.active {
+    color: #17383a;
+    background: #c8f558;
+  }
+
+  .app-content {
+    padding-inline: 12px;
+    padding-bottom: 22px;
+  }
+
+  .inner-content {
+    padding-top: 78px;
+  }
+
+  .poster-content {
+    padding-inline: 0;
+  }
+
+  .v2-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .v2-page-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 19px 17px;
+  }
+
+  .v2-page-head h2,
+  .merchant-welcome h2 {
+    font-size: 23px !important;
+  }
+
+  .v2-page-head .ant-space,
+  .v2-page-head .ant-btn,
+  .merchant-welcome .ant-space,
+  .merchant-welcome .ant-btn {
+    max-width: 100%;
+  }
+
+  .campaign-banner {
+    width: 100%;
+    min-height: 480px;
+    height: 68svh;
+    max-height: 560px;
+    margin-left: 0;
+    padding: 94px 24px 48px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.58fr 1fr;
+    gap: 8px;
+  }
+
+  .campaign-copy {
+    align-self: end;
+  }
+
+  .poster-title {
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: 1.02;
+  }
+
+  .campaign-stage {
+    width: min(320px, 88vw);
+    min-height: 218px;
+    margin: 0 auto;
+    transform: scale(0.7);
+    transform-origin: center top;
+  }
+
+  .poster-decor {
+    opacity: 0.58;
+    transform: scale(0.78);
+    transform-origin: center;
+  }
+
+  .campaign-arrow {
+    top: auto;
+    bottom: 20px;
+    width: 34px !important;
+    height: 34px !important;
+    transform: none;
+  }
+
+  .campaign-arrow.prev { left: 18px; }
+  .campaign-arrow.next { right: 18px; }
+  .campaign-dots { bottom: 33px; gap: 7px; }
+  .campaign-dots button { width: 24px; height: 4px; }
+  .campaign-dots button.active { width: 36px; }
+
+  .home-query-wrap {
+    width: 100%;
+    margin-left: 0;
+    padding: 22px 16px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 14px;
+  }
+
+  .home-query-heading {
+    grid-row: auto;
+    padding: 0 0 13px;
+    border-right: 0;
+    border-bottom: 1px solid #d5e1de;
+  }
+
+  .home-query-field {
+    grid-template-columns: 1fr;
+  }
+
+  .home-query-field .ant-btn {
+    width: 100%;
+  }
+
+  .home-query-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    line-height: 1.5;
+  }
+
+  .cx-service-section {
+    padding: 48px 12px;
+  }
+
+  .cx-section-head,
+  .cx-service-grid,
+  .personal-parcel-hub,
+  .parcel-card-grid,
+  .merchant-metrics,
+  .merchant-main-grid,
+  .merchant-bottom-grid,
+  .recommend-layout,
+  .plan-grid,
+  .reason-grid,
+  .bulk-upload-row,
+  .freight-layout,
+  .merchant-detail-grid,
+  .packing-layout,
+  .analytics-chart-grid,
+  .privacy-layout,
+  .developer-grid,
+  .two-field,
+  .three-field,
+  .four-field,
+  .packing-search-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .cx-section-head {
+    gap: 10px;
+    padding-bottom: 18px;
+  }
+
+  .cx-section-head h2.ant-typography {
+    font-size: 25px;
+  }
+
+  .cx-service-grid {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .cx-service-card {
+    min-height: 330px;
+    padding: 26px 22px;
+  }
+
+  .cx-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personal-parcel-hub {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    gap: 28px;
+    padding: 48px 20px;
+  }
+
+  .personal-hub-copy h2.ant-typography {
+    font-size: 28px;
+  }
+
+  .personal-hub-actions {
+    flex-direction: column;
+  }
+
+  .personal-hub-actions .ant-btn {
+    width: 100%;
+  }
+
+  .personal-hub-visual {
+    min-height: 250px;
+    padding: 36px 18px 28px;
+  }
+
+  .hub-guard-note {
+    position: static;
+    margin-top: 28px;
+  }
+
+  .parcel-overview-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parcel-overview-band > div {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e7edf2;
+  }
+
+  .parcel-overview-band > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .parcel-workspace,
+  .merchant-panel,
+  .recommend-form-panel,
+  .upload-panel,
+  .import-summary,
+  .freight-form-panel,
+  .freight-quote-panel,
+  .packing-task-panel,
+  .source-management,
+  .privacy-actions,
+  .developer-panel {
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .parcel-overview-band,
+  .parcel-toolbar,
+  .parcel-card-grid {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .parcel-toolbar,
+  .merchant-welcome,
+  .orders-toolbar,
+  .result-summary-bar,
+  .freight-mode-band,
+  .packing-record-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .parcel-toolbar .ant-segmented,
+  .packing-status-band .ant-segmented {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .parcel-toolbar .ant-segmented-group,
+  .packing-status-band .ant-segmented-group {
+    min-width: max-content;
+  }
+
+  .source-strip {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px 14px;
+    padding: 12px;
+  }
+
+  .source-strip small {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .merchant-metrics,
+  .analytics-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .merchant-metrics > div,
+  .analytics-kpis > div {
+    grid-template-columns: 34px 1fr;
+    min-height: 96px;
+    padding: 12px;
+  }
+
+  .metric-icon,
+  .analytics-kpis > div > span {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .merchant-metrics strong,
+  .analytics-kpis strong {
+    font-size: 20px;
+  }
+
+  .merchant-bottom-grid > :last-child {
+    grid-column: auto;
+  }
+
+  .orders-toolbar .ant-space,
+  .orders-toolbar .ant-input-search,
+  .upload-toolbar .ant-space,
+  .result-summary-bar .ant-btn {
+    width: 100%;
+  }
+
+  .orders-toolbar .ant-space-item,
+  .orders-toolbar .ant-btn {
+    flex: 1;
+  }
+
+  .ant-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ant-table {
+    min-width: 720px;
+  }
+
+  .ant-table-cell {
+    white-space: nowrap;
+  }
+
+  .merchant-exception-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .merchant-exception-summary > span {
+    min-width: 0;
+  }
+
+  .evidence-flow-band,
+  .evidence-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-video-scene {
+    min-height: 310px;
+  }
+
+  .privacy-summary {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .privacy-summary > .ant-btn,
+  .privacy-summary > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .urgent-v2-modal {
+    top: 10px;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px);
+    margin: 0 auto;
+  }
+
+  .urgent-v2-shell {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    max-height: calc(100svh - 20px);
+  }
+
+  .urgent-v2-list {
+    max-height: 300px;
+    padding: 20px 14px 14px;
+  }
+
+  .urgent-v2-detail {
+    padding: 18px 14px;
+  }
+
+  .urgent-guidance-grid,
+  .urgent-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .urgent-v2-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .urgent-v2-footer > div,
+  .urgent-v2-footer .ant-btn {
+    width: 100%;
+  }
+
+  .ant-modal {
+    max-width: calc(100vw - 20px);
+    margin-inline: auto;
+  }
+
+  .ant-modal-content {
+    padding: 18px !important;
+  }
+
+  .ant-drawer-content-wrapper {
+    width: min(92vw, 380px) !important;
+  }
+}

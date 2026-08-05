@@ -78,6 +78,9 @@ function App() {
 
   const activeRole = location.pathname === '/' ? role : routeRole;
   const menuItems = activeRole === 'merchant' ? merchantMenu : personalMenu;
+  const mobileMenuItems = activeRole === 'merchant'
+    ? merchantMenu.filter((item) => ['/merchant', '/merchant/recommend', '/merchant/orders', '/merchant/exceptions'].includes(item.key))
+    : personalMenu.filter((item) => ['/dashboard', '/my-parcels', '/send', '/exceptions'].includes(item.key));
   const selected =
     [...menuItems]
       .sort((a, b) => b.key.length - a.key.length)
@@ -200,6 +203,19 @@ function App() {
           </Space>
         </div>
       </Header>
+      <nav className="mobile-bottom-nav" aria-label="移动端主要导航">
+        {mobileMenuItems.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            className={selected === item.key ? 'active' : ''}
+            onClick={() => navigate(item.key)}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
       <Content className={`app-content ${isPosterHome ? 'poster-content' : 'inner-content'}`}>
         <div className="content-inner v2-content-inner">
           <Routes>
