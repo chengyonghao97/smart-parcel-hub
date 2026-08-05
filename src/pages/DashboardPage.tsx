@@ -1,13 +1,18 @@
-import { Button, Space, Typography } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Button, Input, Space, Typography, message } from 'antd';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import { UrgentExceptionModal } from '../components/UrgentExceptionModal';
 import {
   ArrowRightOutlined,
+  CalculatorOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
   InboxOutlined,
   LeftOutlined,
   RightOutlined,
-  SafetyCertificateOutlined
+  SafetyCertificateOutlined,
+  SearchOutlined,
+  SendOutlined
 } from '@ant-design/icons';
 
 const campaignSlides = [
@@ -28,10 +33,31 @@ const campaignSlides = [
   }
 ];
 
+const personalServiceEntries = [
+  { label: '查快递轨迹', note: '输入单号实时查询', icon: <SearchOutlined />, path: '/dashboard?focus=query' },
+  { label: '预约寄快递', note: '填写地址预约上门', icon: <SendOutlined />, path: '/send' },
+  { label: '集中收快递', note: '统一查看待收包裹', icon: <InboxOutlined />, path: '/receive' },
+  { label: '驿站待取提醒', note: '查看待取与保管状态', icon: <ClockCircleOutlined />, path: '/receive?view=pickup' },
+  { label: '费用预估', note: '寄件前估算费用', icon: <CalculatorOutlined />, path: '/send?view=estimate' },
+  { label: '签收记录', note: '回看历史签收包裹', icon: <CheckCircleOutlined />, path: '/my-parcels?status=signed' }
+];
+
 function DashboardPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const querySectionRef = useRef<HTMLElement>(null);
   const [campaignIndex, setCampaignIndex] = useState(0);
+  const [trackingNo, setTrackingNo] = useState('');
   const campaign = campaignSlides[campaignIndex];
+
+  const submitHomeQuery = () => {
+    const value = trackingNo.trim();
+    if (!value) {
+      message.warning('请输入快递单号');
+      return;
+    }
+    navigate(`/query?trackingNo=${encodeURIComponent(value)}`);
+  };
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -39,6 +65,13 @@ function DashboardPage() {
     }, 4800);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (searchParams.get('focus') === 'query') {
+      querySectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => querySectionRef.current?.querySelector('input')?.focus(), 350);
+    }
+  }, [searchParams]);
 
   return (
     <Space direction="vertical" size={0} className="page-stack personal-home-stack">
@@ -184,6 +217,24 @@ function DashboardPage() {
           ))}
         </div>
       </section>
+      <section ref={querySectionRef} className="home-query-wrap" aria-label="首页快递查询">
+        <div className="home-query-heading">
+          <span className="home-query-icon"><SearchOutlined /></span>
+          <div><b>查快递</b><small>自动识别常见快递公司</small></div>
+        </div>
+        <div className="home-query-field">
+          <Input
+            size="large"
+            value={trackingNo}
+            onChange={(event) => setTrackingNo(event.target.value)}
+            onPressEnter={submitHomeQuery}
+            placeholder="输入快递单号，立即查看物流轨迹"
+            allowClear
+          />
+          <Button type="primary" size="large" icon={<SearchOutlined />} onClick={submitHomeQuery}>立即查询</Button>
+        </div>
+        <div className="home-query-meta"><span>支持顺丰、中通、圆通、申通、韵达、京东物流等</span><button onClick={() => setTrackingNo('SF823456001CN')}>试试示例单号</button></div>
+      </section>
       <section className="cx-service-section">
         <div className="cx-service-inner">
           <div className="cx-section-head">
@@ -191,15 +242,19 @@ function DashboardPage() {
             <Typography.Text>把查快递、寄快递、收快递和异常处理放在一个清晰入口里。</Typography.Text>
           </div>
           <div className="cx-service-grid">
-            <button className="cx-service-card daily" onClick={() => navigate('/query')}>
+            <article className="cx-service-card daily">
               <span className="cx-card-kicker">查 · 寄 · 收</span>
               <span className="cx-card-title">一站式包裹管家</span>
               <span className="cx-card-line" />
-              <span className="cx-card-list">
-                {['查快递轨迹', '预约寄快递', '集中收快递', '驿站待取提醒', '费用预估', '签收记录'].map((item) => (
-                  <span key={item}>{item}</span>
+              <div className="cx-feature-grid">
+                {personalServiceEntries.map((item) => (
+                  <button key={item.label} onClick={() => navigate(item.path)}>
+                    <span>{item.icon}</span>
+                    <b>{item.label}</b>
+                    <small>{item.note}</small>
+                  </button>
                 ))}
-              </span>
+              </div>
               <span className="cx-card-visual daily-visual" aria-hidden="true">
                 <span className="cx-phone">
                   <i />
@@ -212,7 +267,7 @@ function DashboardPage() {
                 <span className="cx-mini-box box-a" />
                 <span className="cx-mini-box box-b" />
               </span>
-            </button>
+            </article>
             <button className="cx-service-card guard" onClick={() => navigate('/exceptions')}>
               <span className="cx-card-kicker">AI · 异常 · 守护</span>
               <span className="cx-card-title">风险先知道，处理更从容</span>

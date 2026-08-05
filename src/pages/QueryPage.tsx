@@ -1,31 +1,60 @@
-import { Button, Card, Descriptions, Empty, Input, Space, message } from 'antd';
+import { ArrowLeftOutlined } from '@ant-design/icons';
+import { Button, Card, Descriptions, Input, Space, Spin, message } from 'antd';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { queryParcel } from '../api/mockApi';
 import { ParcelStatusTag, RiskTag } from '../components/StatusTag';
 
 function QueryPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const trackingNo = searchParams.get('trackingNo')?.trim() ?? '';
   const mutation = useMutation({ mutationFn: queryParcel });
+  const { mutate } = mutation;
+
+  useEffect(() => {
+    if (!trackingNo) {
+      navigate('/dashboard?focus=query', { replace: true });
+      return;
+    }
+    mutate(trackingNo);
+  }, [trackingNo, mutate, navigate]);
+
+  const queryAnotherParcel = (value: string) => {
+    const nextTrackingNo = value.trim();
+    if (!nextTrackingNo) {
+      message.warning('请输入快递单号');
+      return;
+    }
+    navigate(`/query?trackingNo=${encodeURIComponent(nextTrackingNo)}`, { replace: true });
+  };
+
+  if (!trackingNo) return null;
 
   return (
-    <Space direction="vertical" size={16} className="page-stack">
-      <Card className="content-card" title="快递查询">
+    <Card
+      className="content-card query-result-card"
+      title="物流查询结果"
+      extra={
+        <Button type="link" icon={<ArrowLeftOutlined />} onClick={() => navigate('/dashboard?focus=query')}>
+          返回首页查询
+        </Button>
+      }
+    >
+      <Space direction="vertical" size={18} className="page-stack">
         <Input.Search
+          className="query-result-search"
           size="large"
-          placeholder="输入快递单号，例如 SF123456789CN"
-          enterButton="查询"
-          onSearch={(value) => {
-            if (!value.trim()) {
-              message.warning('请输入快递单号');
-              return;
-            }
-            mutation.mutate(value.trim());
-          }}
+          defaultValue={trackingNo}
+          placeholder="输入其他快递单号"
+          enterButton="重新查询"
+          onSearch={queryAnotherParcel}
         />
-      </Card>
-      <Card className="content-card" title="查询结果">
-        {mutation.data ? (
+
+        {mutation.isPending ? (
+          <div className="center-loading"><Spin tip="正在查询模拟物流轨迹" /></div>
+        ) : mutation.data ? (
           <Space direction="vertical" size={16} className="page-stack">
             <Descriptions bordered column={2}>
               <Descriptions.Item label="快递单号">{mutation.data.trackingNo}</Descriptions.Item>
@@ -41,14 +70,12 @@ function QueryPage() {
               </Descriptions.Item>
             </Descriptions>
             <Button type="primary" onClick={() => navigate(`/parcels/${mutation.data!.id}`)}>
-              查看详情
+              查看完整物流详情
             </Button>
           </Space>
-        ) : (
-          <Empty description="请输入单号后查看模拟物流结果" />
-        )}
-      </Card>
-    </Space>
+        ) : null}
+      </Space>
+    </Card>
   );
 }
 

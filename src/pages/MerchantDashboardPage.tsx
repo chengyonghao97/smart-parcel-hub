@@ -54,7 +54,7 @@ function MerchantDashboardPage() {
             </div>
             <div className="allocation-list">
               <div><span className="carrier-mark zto">中</span><p><b>普通服饰件 · 92 单</b><small>华东及华中线路，阶梯价已生效</small></p><strong>¥ 5.2/单</strong></div>
-              <div><span className="carrier-mark sf">顺</span><p><b>数码高价值件 · 12 单</b><small>保价 + 本人签收 + 打包留证</small></p><strong>¥ 15.8/单</strong></div>
+              <div><span className="carrier-mark sf">顺</span><p><b>数码高价值件 · 12 单</b><small>保价 + 本人签收 + 发货留证</small></p><strong>¥ 15.8/单</strong></div>
               <div><span className="carrier-mark db">德</span><p><b>家居大件 · 8 件</b><small>按体积计费，含上楼服务</small></p><strong>¥ 48/件</strong></div>
             </div>
           </div>
@@ -85,13 +85,13 @@ function MerchantDashboardPage() {
         </div>
         <div className="merchant-panel exception-panel">
           <div className="panel-heading"><div><span className="panel-eyebrow">优先处理</span><h3>异常聚合</h3></div><AlertOutlined /></div>
-          <button onClick={() => navigate('/exceptions')}><span className="exception-count">5</span><p><b>华南线路出现批量延误</b><small>涉及中通、圆通共 5 单，预计延迟 1 天</small></p><ArrowRightOutlined /></button>
-          <button onClick={() => navigate('/exceptions')}><span className="exception-count warm">3</span><p><b>收件信息需要补充</b><small>手机号异常 2 单，地址不完整 1 单</small></p><ArrowRightOutlined /></button>
+          <button onClick={() => navigate('/merchant/exceptions')}><span className="exception-count">5</span><p><b>华南线路出现批量延误</b><small>涉及中通、圆通共 5 单，预计延迟 1 天</small></p><ArrowRightOutlined /></button>
+          <button onClick={() => navigate('/merchant/exceptions')}><span className="exception-count warm">3</span><p><b>收件信息需要补充</b><small>手机号异常 2 单，地址不完整 1 单</small></p><ArrowRightOutlined /></button>
         </div>
         <div className="merchant-panel packing-summary">
-          <div className="panel-heading"><div><span className="panel-eyebrow">打包留证</span><h3>工位运行正常</h3></div><CheckCircleOutlined /></div>
-          <div className="packing-kpis"><span><b>2</b><small>录制中</small></span><span><b>18</b><small>今日完成</small></span><span><b>1</b><small>待认领</small></span></div>
-          <Button block onClick={() => navigate('/merchant/packing')}>进入打包监控</Button>
+          <div className="panel-heading"><div><span className="panel-eyebrow">发货留证</span><h3>工位运行正常</h3></div><CheckCircleOutlined /></div>
+          <div className="packing-kpis"><span><b>2</b><small>录制中</small></span><span><b>18</b><small>已绑定订单</small></span><span><b>1</b><small>需复核</small></span></div>
+          <Button block onClick={() => navigate('/merchant/packing')}>进入发货留证</Button>
         </div>
       </section>
     </main>

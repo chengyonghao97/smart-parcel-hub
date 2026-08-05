@@ -120,6 +120,7 @@ function makeParcel(
     trackingNo,
     company: patch.company,
     sourcePlatform: patch.platform,
+    sourcePlatformVerified: false,
     itemName: patch.item,
     recipient: patch.recipient,
     phoneMasked: `138****${String(2400 + index).slice(-4)}`,
@@ -141,7 +142,7 @@ function makeParcel(
 
 export const initialParcels: Parcel[] = [
   makeParcel(1, { company: '顺丰速运', platform: '淘宝', item: '蓝牙耳机', recipient: '小程', destination: '上海市浦东新区', status: 'exception', risk: 'urgent', exception: '手机号异常', latest: '派送失败，收件人电话无法接通', tags: ['紧急', '需联系'] }),
-  makeParcel(2, { company: '中通快递', platform: '京东', item: '空气炸锅', recipient: '陈女士', destination: '杭州市西湖区', status: 'exception', risk: 'urgent', exception: '拒收风险', latest: '客户表示拒收，快件等待退回确认', tags: ['拒收', '售后'] }),
+  makeParcel(2, { company: '中通快递', platform: '京东', item: '空气炸锅', recipient: '陈女士', destination: '杭州市西湖区', status: 'exception', risk: 'urgent', exception: '拒收风险', latest: '收件人已向快递员表示拒收，网点等待退回指令', tags: ['拒收', '售后'] }),
   makeParcel(3, { company: '圆通速递', platform: '拼多多', item: '生鲜水果礼盒', recipient: '林先生', destination: '广州市天河区', status: 'exception', risk: 'urgent', exception: '退回中', latest: '快件已退回，正在返回发件网点', tags: ['生鲜', '损耗风险'] }),
   makeParcel(4, { company: '韵达快递', platform: '抖音商城', item: '运动鞋', recipient: '赵同学', destination: '成都市锦江区', status: 'exception', risk: 'watch', exception: '地址异常', latest: '收货地址不详，末端网点暂无法派送', tags: ['地址待补充'] }),
   makeParcel(5, { company: '京东物流', platform: '京东', item: '显示器支架', recipient: '王先生', destination: '北京市朝阳区', status: 'exception', risk: 'watch', exception: '物流长时间未更新', latest: '快件到达北京转运中心后超过 48 小时未更新', tags: ['催查'] }),

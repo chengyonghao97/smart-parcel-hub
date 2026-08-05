@@ -1,12 +1,14 @@
 import { Button, Card, Col, Descriptions, Form, Input, Row, Space, Tag, Timeline, Typography, message } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { draftTicket, getParcel, markHandled, updateParcel } from '../api/mockApi';
 import { ParcelStatusTag, RiskTag } from '../components/StatusTag';
 
 function ParcelDetailPage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isMerchant = location.pathname.startsWith('/merchant');
   const queryClient = useQueryClient();
   const [form] = Form.useForm();
   const { data: parcel } = useQuery({ queryKey: ['parcel', id], queryFn: () => getParcel(id), enabled: Boolean(id) });
@@ -47,7 +49,11 @@ function ParcelDetailPage() {
         title={parcel.itemName}
         extra={
           <Space>
-            <Button onClick={() => navigate('/assistant', { state: { parcelId: parcel.id } })}>咨询 AI 客服</Button>
+            {isMerchant ? (
+              <Button onClick={() => navigate('/merchant/exceptions')}>返回异常中心</Button>
+            ) : (
+              <Button onClick={() => navigate('/assistant', { state: { parcelId: parcel.id } })}>咨询 AI 客服</Button>
+            )}
             <Button onClick={async () => message.info(await draftTicket(parcel.id))}>生成工单</Button>
             {!parcel.handled && (
               <Button type="primary" onClick={() => handleMutation.mutate(parcel.id)}>

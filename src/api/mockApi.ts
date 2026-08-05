@@ -43,12 +43,15 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
 export async function getUrgentExceptions() {
   return wait(
     parcels
-      .filter((parcel) => parcel.riskLevel === 'urgent' && !parcel.handled)
+      .filter((parcel) =>
+        !parcel.handled
+        && (parcel.riskLevel === 'urgent' || parcel.exceptionType === '地址异常')
+      )
       .sort((a, b) => {
-        const order = ['拒收风险', '退回中', '派送失败', '手机号异常', '地址异常', '物流长时间未更新'];
+        const order = ['手机号异常', '退回中', '拒收风险', '地址异常', '派送失败', '物流长时间未更新'];
         return order.indexOf(a.exceptionType) - order.indexOf(b.exceptionType);
       })
-      .slice(0, 3)
+      .slice(0, 4)
   );
 }
 
@@ -75,6 +78,32 @@ export async function queryParcel(trackingNo: string) {
 
 export async function updateParcel(id: string, values: Partial<Pick<Parcel, 'remark' | 'tags' | 'recipient' | 'phoneMasked' | 'destination'>>) {
   parcels = parcels.map((parcel) => (parcel.id === id ? { ...parcel, ...values } : parcel));
+  return wait(parcels.find((parcel) => parcel.id === id));
+}
+
+export async function syncRecipientInfo(id: string, values: { phone?: string; destination?: string }) {
+  const current = parcels.find((parcel) => parcel.id === id);
+  if (!current) return wait(undefined);
+
+  const phoneMasked = values.phone
+    ? `${values.phone.slice(0, 3)}****${values.phone.slice(-4)}`
+    : current.phoneMasked;
+  const destination = values.destination?.trim() || current.destination;
+  const syncedPhone = Boolean(values.phone);
+  const latestNode = syncedPhone
+    ? `新手机号已同步至${current.company}末端网点，等待配送人员确认再次派送`
+    : `新收货地址已提交至${current.company}末端网点，等待配送人员确认改派`;
+
+  parcels = parcels.map((parcel) => parcel.id === id ? {
+    ...parcel,
+    phoneMasked,
+    destination,
+    latestNode,
+    latestUpdatedAt: '2026-07-05 10:02',
+    handled: true,
+    riskLevel: 'watch',
+    tags: [...new Set([...parcel.tags, '信息已同步'])]
+  } : parcel);
   return wait(parcels.find((parcel) => parcel.id === id));
 }
 

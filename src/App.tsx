@@ -18,7 +18,6 @@ import {
 import { Avatar, Badge, Dropdown, Layout, Menu, Segmented, Space, Typography } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import AnalyticsPage from './pages/AnalyticsPage';
 import AssistantPage from './pages/AssistantPage';
 import BulkShippingPage from './pages/BulkShippingPage';
 import DashboardPage from './pages/DashboardPage';
@@ -27,11 +26,13 @@ import ExceptionsPage from './pages/ExceptionsPage';
 import MerchantAnalyticsPage from './pages/MerchantAnalyticsPage';
 import MerchantDashboardPage from './pages/MerchantDashboardPage';
 import MerchantOrdersPage from './pages/MerchantOrdersPage';
+import MerchantExceptionsPage from './pages/MerchantExceptionsPage';
+import MerchantOrderDetailPage from './pages/MerchantOrderDetailPage';
 import MerchantRecommendPage from './pages/MerchantRecommendPage';
 import MyParcelsPage from './pages/MyParcelsPage';
+import NotFoundPage from './pages/NotFoundPage';
 import PackingMonitorPage from './pages/PackingMonitorPage';
 import ParcelDetailPage from './pages/ParcelDetailPage';
-import ParcelsPage from './pages/ParcelsPage';
 import PickupFreightPage from './pages/PickupFreightPage';
 import PrivacyCenterPage from './pages/PrivacyCenterPage';
 import QueryPage from './pages/QueryPage';
@@ -57,7 +58,8 @@ const merchantMenu = [
   { key: '/merchant/bulk', icon: <SendOutlined />, label: '批量寄件' },
   { key: '/merchant/freight', icon: <CarOutlined />, label: '取件约车' },
   { key: '/merchant/orders', icon: <ProfileOutlined />, label: '发货订单' },
-  { key: '/merchant/packing', icon: <MonitorOutlined />, label: '打包留证' },
+  { key: '/merchant/packing', icon: <MonitorOutlined />, label: '发货留证' },
+  { key: '/merchant/exceptions', icon: <AlertOutlined />, label: '异常中心' },
   { key: '/merchant/analytics', icon: <BarChartOutlined />, label: '物流分析' }
 ];
 
@@ -79,8 +81,7 @@ function App() {
   const selected =
     [...menuItems]
       .sort((a, b) => b.key.length - a.key.length)
-      .find((item) => location.pathname === item.key || location.pathname.startsWith(`${item.key}/`))?.key ??
-    menuItems[0].key;
+      .find((item) => location.pathname === item.key || location.pathname.startsWith(`${item.key}/`))?.key;
   const isPosterHome = location.pathname === '/dashboard';
 
   const accountItems = useMemo(
@@ -94,7 +95,7 @@ function App() {
         key: 'privacy',
         icon: <LockOutlined />,
         label: '授权与隐私中心',
-        onClick: () => navigate('/privacy')
+        onClick: () => navigate(activeRole === 'merchant' ? '/merchant/privacy' : '/privacy')
       },
       ...(activeRole === 'merchant'
         ? [
@@ -115,6 +116,39 @@ function App() {
     ],
     [activeRole, navigate]
   );
+
+  const notificationItems = useMemo(() => {
+    const target = activeRole === 'merchant' ? '/merchant/exceptions' : '/exceptions';
+    const notices = activeRole === 'merchant'
+      ? [
+          { key: 'merchant-delay', title: '5 件订单出现运输延误', detail: '华南线路班次顺延，需要关注履约时效' },
+          { key: 'merchant-recipient', title: '1 件订单收件信息异常', detail: '建议尽快补充手机号或详细地址' }
+        ]
+      : [
+          { key: 'personal-phone', title: '手机号异常待处理', detail: '快递员暂时无法联系到收件人' },
+          { key: 'personal-return', title: '退回状态已更新', detail: '请确认售后与退款处理进度' },
+          { key: 'personal-address', title: '收货地址需要补充', detail: '末端网点暂时无法继续派送' }
+        ];
+
+    return [
+      {
+        key: 'notification-title',
+        disabled: true,
+        label: <b className="notification-menu-title">{activeRole === 'merchant' ? '6 件异常订单待处理' : '3 条通知待查看'}</b>
+      },
+      ...notices.map((notice) => ({
+        key: notice.key,
+        label: <span className="notification-menu-item"><b>{notice.title}</b><small>{notice.detail}</small></span>,
+        onClick: () => navigate(target)
+      })),
+      { type: 'divider' as const },
+      {
+        key: 'notification-all',
+        label: <span className="notification-menu-all">查看全部通知</span>,
+        onClick: () => navigate(target)
+      }
+    ];
+  }, [activeRole, navigate]);
 
   function switchRole(nextRole: AppRole) {
     setRole(nextRole);
@@ -141,15 +175,17 @@ function App() {
           />
           <Menu
             mode="horizontal"
-            selectedKeys={[selected]}
+            selectedKeys={selected ? [selected] : []}
             items={menuItems}
             onClick={(event) => navigate(event.key)}
             className="top-menu v2-top-menu"
           />
           <Space size={12} className="header-actions v2-header-actions">
-            <Badge count={activeRole === 'merchant' ? 6 : 3} size="small">
-              <BellOutlined className="header-icon" />
-            </Badge>
+            <Dropdown menu={{ items: notificationItems }} trigger={['click']} placement="bottomRight">
+              <Badge count={activeRole === 'merchant' ? 6 : 3} size="small">
+                <button className="header-icon notification-trigger" aria-label="通知"><BellOutlined /></button>
+              </Badge>
+            </Dropdown>
             <Dropdown menu={{ items: accountItems }} trigger={['click']} placement="bottomRight">
               <button className="account-trigger">
                 <Avatar className="user-avatar" icon={activeRole === 'merchant' ? <ShopOutlined /> : undefined}>
@@ -173,11 +209,11 @@ function App() {
             <Route path="/query" element={<QueryPage />} />
             <Route path="/send" element={<SendPage />} />
             <Route path="/receive" element={<ReceivePage />} />
-            <Route path="/parcels" element={<ParcelsPage />} />
+            <Route path="/parcels" element={<Navigate to="/my-parcels" replace />} />
             <Route path="/parcels/:id" element={<ParcelDetailPage />} />
             <Route path="/exceptions" element={<ExceptionsPage />} />
             <Route path="/assistant" element={<AssistantPage />} />
-            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
             <Route path="/privacy" element={<PrivacyCenterPage />} />
             <Route path="/merchant" element={<MerchantDashboardPage />} />
             <Route path="/merchant/recommend" element={<MerchantRecommendPage />} />
@@ -185,8 +221,12 @@ function App() {
             <Route path="/merchant/freight" element={<PickupFreightPage />} />
             <Route path="/merchant/orders" element={<MerchantOrdersPage />} />
             <Route path="/merchant/packing" element={<PackingMonitorPage />} />
+            <Route path="/merchant/exceptions" element={<MerchantExceptionsPage />} />
+            <Route path="/merchant/orders/:id" element={<MerchantOrderDetailPage />} />
             <Route path="/merchant/analytics" element={<MerchantAnalyticsPage />} />
             <Route path="/merchant/developer" element={<DeveloperCenterPage />} />
+            <Route path="/merchant/privacy" element={<PrivacyCenterPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
       </Content>

@@ -33,6 +33,7 @@ export interface Parcel {
   trackingNo: string;
   company: string;
   sourcePlatform: string;
+  sourcePlatformVerified: boolean;
   itemName: string;
   recipient: string;
   phoneMasked: string;

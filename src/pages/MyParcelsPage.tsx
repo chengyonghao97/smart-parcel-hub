@@ -8,18 +8,47 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Segmented, Space, Spin, Tag, Typography, message } from 'antd';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getParcels } from '../api/mockApi';
 import { ParcelStatusTag, RiskTag } from '../components/StatusTag';
 
 const groups = ['待我处理', '今天到', '待取件', '在路上', '我寄出的', '退货与退回', '已完成'];
+const statusGroupMap: Record<string, string> = {
+  exception: '待我处理',
+  delivering: '今天到',
+  transit: '在路上',
+  pending: '在路上',
+  signed: '已完成'
+};
+
+function getGroupFromSearch(searchParams: URLSearchParams) {
+  const queryGroup = searchParams.get('group');
+  if (queryGroup && groups.includes(queryGroup)) return queryGroup;
+  return statusGroupMap[searchParams.get('status') ?? ''] ?? '待我处理';
+}
 
 function MyParcelsPage() {
   const navigate = useNavigate();
-  const [group, setGroup] = useState('待我处理');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [group, setGroup] = useState(() => getGroupFromSearch(searchParams));
   const [query, setQuery] = useState('');
   const { data: parcels = [], isLoading, refetch } = useQuery({ queryKey: ['my-parcels'], queryFn: () => getParcels() });
+
+  useEffect(() => {
+    setGroup(getGroupFromSearch(searchParams));
+  }, [searchParams]);
+
+  const changeGroup = (value: string) => {
+    setGroup(value);
+    const next = new URLSearchParams(searchParams);
+    next.delete('status');
+    next.delete('group');
+    const status = Object.entries(statusGroupMap).find(([, mappedGroup]) => mappedGroup === value)?.[0];
+    if (status) next.set('status', status);
+    else next.set('group', value);
+    setSearchParams(next, { replace: true });
+  };
 
   const filtered = useMemo(() => {
     const byGroup = parcels.filter((parcel) => {
@@ -70,7 +99,7 @@ function MyParcelsPage() {
 
       <section className="parcel-workspace">
         <div className="parcel-toolbar">
-          <Segmented value={group} onChange={(value) => setGroup(String(value))} options={groups} />
+          <Segmented value={group} onChange={(value) => changeGroup(String(value))} options={groups} />
           <Input.Search value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索商品、单号或收件人" allowClear />
         </div>
         <div className="source-strip">

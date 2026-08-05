@@ -8,10 +8,12 @@ interface ParcelTableProps {
   parcels: Parcel[];
   loading?: boolean;
   onHandle?: (id: string) => void;
+  onResolve?: (parcel: Parcel) => void;
   compact?: boolean;
+  detailPathBase?: string;
 }
 
-export function ParcelTable({ parcels, loading, onHandle, compact }: ParcelTableProps) {
+export function ParcelTable({ parcels, loading, onHandle, onResolve, compact, detailPathBase = '/parcels' }: ParcelTableProps) {
   const navigate = useNavigate();
   const columns: ColumnsType<Parcel> = [
     {
@@ -57,9 +59,14 @@ export function ParcelTable({ parcels, loading, onHandle, compact }: ParcelTable
       fixed: compact ? undefined : 'right',
       render: (_, record) => (
         <Space wrap>
-          <Button type="link" onClick={() => navigate(`/parcels/${record.id}`)}>
+          <Button type="link" onClick={() => navigate(`${detailPathBase}/${record.id}`)}>
             详情
           </Button>
+          {onResolve && !record.handled && ['手机号异常', '地址异常'].includes(record.exceptionType) ? (
+            <Button type="link" onClick={() => onResolve(record)}>
+              {record.exceptionType === '手机号异常' ? '同步手机号' : '修改地址'}
+            </Button>
+          ) : null}
           {onHandle && !record.handled ? (
             <Button type="link" onClick={() => onHandle(record.id)}>
               标记处理
@@ -77,7 +84,7 @@ export function ParcelTable({ parcels, loading, onHandle, compact }: ParcelTable
       columns={columns}
       dataSource={parcels}
       pagination={compact ? false : { pageSize: 8 }}
-      scroll={{ x: compact ? 760 : 1040 }}
+      scroll={{ x: compact ? 760 : 1120 }}
     />
   );
 }
