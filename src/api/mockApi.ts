@@ -25,7 +25,7 @@ export async function getParcels(filters?: { status?: string; query?: string; ex
 }
 
 export async function getParcel(id: string) {
-  return wait(parcels.find((parcel) => parcel.id === id));
+  return wait(parcels.find((parcel) => parcel.id === id) ?? null);
 }
 
 export async function getDashboardSummary(): Promise<DashboardSummary> {

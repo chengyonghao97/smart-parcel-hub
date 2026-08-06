@@ -212,7 +212,10 @@ function SendPage() {
                   </Col>
                   <Col xs={24} sm={12} lg={6}>
                     <Form.Item label="预估重量" name="weight" tooltip="最终以快递员称重为准">
-                      <InputNumber min={1} max={30} addonAfter="kg" className="full-width" />
+                      <Space.Compact block>
+                        <InputNumber min={1} max={30} className="full-width" />
+                        <Input value="kg" readOnly aria-label="重量单位" style={{ width: 58, textAlign: 'center' }} />
+                      </Space.Compact>
                     </Form.Item>
                   </Col>
                   <Col xs={24} sm={12} lg={6}>
@@ -220,7 +223,8 @@ function SendPage() {
                       <Space.Compact block>
                         <InputNumber min={1} placeholder="长" />
                         <InputNumber min={1} placeholder="宽" />
-                        <InputNumber min={1} placeholder="高" addonAfter="cm" />
+                        <InputNumber min={1} placeholder="高" />
+                        <Input value="cm" readOnly aria-label="体积单位" style={{ width: 58, textAlign: 'center' }} />
                       </Space.Compact>
                     </Form.Item>
                   </Col>

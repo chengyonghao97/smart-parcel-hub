@@ -1,4 +1,4 @@
-import { Button, Card, Col, Descriptions, Form, Input, Row, Space, Tag, Timeline, Typography, message } from 'antd';
+import { Button, Card, Col, Descriptions, Form, Input, Result, Row, Space, Tag, Timeline, Typography, message } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { draftTicket, getParcel, markHandled, updateParcel } from '../api/mockApi';
@@ -11,7 +11,7 @@ function ParcelDetailPage() {
   const isMerchant = location.pathname.startsWith('/merchant');
   const queryClient = useQueryClient();
   const [form] = Form.useForm();
-  const { data: parcel } = useQuery({ queryKey: ['parcel', id], queryFn: () => getParcel(id), enabled: Boolean(id) });
+  const { data: parcel, isLoading } = useQuery({ queryKey: ['parcel', id], queryFn: () => getParcel(id), enabled: Boolean(id) });
   const updateMutation = useMutation({
     mutationFn: (values: { remark: string; tagsText: string; recipient: string; phoneMasked: string; destination: string }) =>
       updateParcel(id, {
@@ -40,7 +40,19 @@ function ParcelDetailPage() {
     }
   });
 
-  if (!parcel) return <Card>正在加载快递详情...</Card>;
+  if (isLoading) return <Card>正在加载快递详情...</Card>;
+  if (!parcel) {
+    return (
+      <Card className="content-card">
+        <Result
+          status="404"
+          title="没有找到这个包裹"
+          subTitle="包裹编号可能不存在，或者这条模拟数据已经被移除。"
+          extra={<Button type="primary" onClick={() => navigate(isMerchant ? '/merchant/orders' : '/my-parcels')}>返回包裹列表</Button>}
+        />
+      </Card>
+    );
+  }
 
   return (
     <Space direction="vertical" size={16} className="page-stack">

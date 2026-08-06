@@ -15,29 +15,30 @@ import {
   ShopOutlined,
   SwapOutlined
 } from '@ant-design/icons';
-import { Avatar, Badge, Dropdown, Layout, Menu, Segmented, Space, Typography } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { Avatar, Badge, Dropdown, Layout, Menu, Segmented, Space, Spin, Typography } from 'antd';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import AssistantPage from './pages/AssistantPage';
-import BulkShippingPage from './pages/BulkShippingPage';
-import DashboardPage from './pages/DashboardPage';
-import DeveloperCenterPage from './pages/DeveloperCenterPage';
-import ExceptionsPage from './pages/ExceptionsPage';
-import MerchantAnalyticsPage from './pages/MerchantAnalyticsPage';
-import MerchantDashboardPage from './pages/MerchantDashboardPage';
-import MerchantOrdersPage from './pages/MerchantOrdersPage';
-import MerchantExceptionsPage from './pages/MerchantExceptionsPage';
-import MerchantOrderDetailPage from './pages/MerchantOrderDetailPage';
-import MerchantRecommendPage from './pages/MerchantRecommendPage';
-import MyParcelsPage from './pages/MyParcelsPage';
-import NotFoundPage from './pages/NotFoundPage';
-import PackingMonitorPage from './pages/PackingMonitorPage';
-import ParcelDetailPage from './pages/ParcelDetailPage';
-import PickupFreightPage from './pages/PickupFreightPage';
-import PrivacyCenterPage from './pages/PrivacyCenterPage';
-import QueryPage from './pages/QueryPage';
-import ReceivePage from './pages/ReceivePage';
-import SendPage from './pages/SendPage';
+
+const AssistantPage = lazy(() => import('./pages/AssistantPage'));
+const BulkShippingPage = lazy(() => import('./pages/BulkShippingPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const DeveloperCenterPage = lazy(() => import('./pages/DeveloperCenterPage'));
+const ExceptionsPage = lazy(() => import('./pages/ExceptionsPage'));
+const MerchantAnalyticsPage = lazy(() => import('./pages/MerchantAnalyticsPage'));
+const MerchantDashboardPage = lazy(() => import('./pages/MerchantDashboardPage'));
+const MerchantOrdersPage = lazy(() => import('./pages/MerchantOrdersPage'));
+const MerchantExceptionsPage = lazy(() => import('./pages/MerchantExceptionsPage'));
+const MerchantOrderDetailPage = lazy(() => import('./pages/MerchantOrderDetailPage'));
+const MerchantRecommendPage = lazy(() => import('./pages/MerchantRecommendPage'));
+const MyParcelsPage = lazy(() => import('./pages/MyParcelsPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const PackingMonitorPage = lazy(() => import('./pages/PackingMonitorPage'));
+const ParcelDetailPage = lazy(() => import('./pages/ParcelDetailPage'));
+const PickupFreightPage = lazy(() => import('./pages/PickupFreightPage'));
+const PrivacyCenterPage = lazy(() => import('./pages/PrivacyCenterPage'));
+const QueryPage = lazy(() => import('./pages/QueryPage'));
+const ReceivePage = lazy(() => import('./pages/ReceivePage'));
+const SendPage = lazy(() => import('./pages/SendPage'));
 
 const { Header, Content, Footer } = Layout;
 
@@ -218,32 +219,34 @@ function App() {
       </nav>
       <Content className={`app-content ${isPosterHome ? 'poster-content' : 'inner-content'}`}>
         <div className="content-inner v2-content-inner">
-          <Routes>
-            <Route path="/" element={<Navigate to={role === 'merchant' ? '/merchant' : '/dashboard'} replace />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/my-parcels" element={<MyParcelsPage />} />
-            <Route path="/query" element={<QueryPage />} />
-            <Route path="/send" element={<SendPage />} />
-            <Route path="/receive" element={<ReceivePage />} />
-            <Route path="/parcels" element={<Navigate to="/my-parcels" replace />} />
-            <Route path="/parcels/:id" element={<ParcelDetailPage />} />
-            <Route path="/exceptions" element={<ExceptionsPage />} />
-            <Route path="/assistant" element={<AssistantPage />} />
-            <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/privacy" element={<PrivacyCenterPage />} />
-            <Route path="/merchant" element={<MerchantDashboardPage />} />
-            <Route path="/merchant/recommend" element={<MerchantRecommendPage />} />
-            <Route path="/merchant/bulk" element={<BulkShippingPage />} />
-            <Route path="/merchant/freight" element={<PickupFreightPage />} />
-            <Route path="/merchant/orders" element={<MerchantOrdersPage />} />
-            <Route path="/merchant/packing" element={<PackingMonitorPage />} />
-            <Route path="/merchant/exceptions" element={<MerchantExceptionsPage />} />
-            <Route path="/merchant/orders/:id" element={<MerchantOrderDetailPage />} />
-            <Route path="/merchant/analytics" element={<MerchantAnalyticsPage />} />
-            <Route path="/merchant/developer" element={<DeveloperCenterPage />} />
-            <Route path="/merchant/privacy" element={<PrivacyCenterPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <Suspense fallback={<div className="route-loading"><Spin size="large" /><span>页面加载中</span></div>}>
+            <Routes>
+              <Route path="/" element={<Navigate to={role === 'merchant' ? '/merchant' : '/dashboard'} replace />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/my-parcels" element={<MyParcelsPage />} />
+              <Route path="/query" element={<QueryPage />} />
+              <Route path="/send" element={<SendPage />} />
+              <Route path="/receive" element={<ReceivePage />} />
+              <Route path="/parcels" element={<Navigate to="/my-parcels" replace />} />
+              <Route path="/parcels/:id" element={<ParcelDetailPage />} />
+              <Route path="/exceptions" element={<ExceptionsPage />} />
+              <Route path="/assistant" element={<AssistantPage />} />
+              <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/privacy" element={<PrivacyCenterPage />} />
+              <Route path="/merchant" element={<MerchantDashboardPage />} />
+              <Route path="/merchant/recommend" element={<MerchantRecommendPage />} />
+              <Route path="/merchant/bulk" element={<BulkShippingPage />} />
+              <Route path="/merchant/freight" element={<PickupFreightPage />} />
+              <Route path="/merchant/orders" element={<MerchantOrdersPage />} />
+              <Route path="/merchant/packing" element={<PackingMonitorPage />} />
+              <Route path="/merchant/exceptions" element={<MerchantExceptionsPage />} />
+              <Route path="/merchant/orders/:id" element={<MerchantOrderDetailPage />} />
+              <Route path="/merchant/analytics" element={<MerchantAnalyticsPage />} />
+              <Route path="/merchant/developer" element={<DeveloperCenterPage />} />
+              <Route path="/merchant/privacy" element={<PrivacyCenterPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </div>
       </Content>
       <Footer className="site-footer">

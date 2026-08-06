@@ -53,7 +53,7 @@ function QueryPage() {
         />
 
         {mutation.isPending ? (
-          <div className="center-loading"><Spin tip="正在查询模拟物流轨迹" /></div>
+          <div className="center-loading"><Spin /><span>正在查询模拟物流轨迹</span></div>
         ) : mutation.data ? (
           <Space direction="vertical" size={16} className="page-stack">
             <Descriptions bordered column={2}>
