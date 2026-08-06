@@ -25,6 +25,12 @@
 
 ![个人版首页](./docs/screenshots/personal-home.png)
 
+#### 寄快递：智能比价
+
+![个人版寄快递智能比价](./docs/screenshots/send-smart-compare.png)
+
+一次填写寄收信息后，可同时对比多家快递的价格、预计送达时间和上门速度，并在右侧确认预约时间、保价及预估费用。
+
 <table>
   <tr>
     <td width="50%">
