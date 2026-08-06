@@ -39,7 +39,7 @@ import QueryPage from './pages/QueryPage';
 import ReceivePage from './pages/ReceivePage';
 import SendPage from './pages/SendPage';
 
-const { Header, Content } = Layout;
+const { Header, Content, Footer } = Layout;
 
 type AppRole = 'personal' | 'merchant';
 
@@ -246,6 +246,18 @@ function App() {
           </Routes>
         </div>
       </Content>
+      <Footer className="site-footer">
+        <div className="site-footer-inner">
+          <div className="site-footer-main">
+            <span>© 2026 程勇浩 · 前端作品集项目</span>
+            <span className="site-footer-links">
+              <a href="https://github.com/chengyonghao97/smart-parcel-hub" target="_blank" rel="noreferrer">GitHub 源码</a>
+              <a href="https://smart-parcel-hub.vercel.app" target="_blank" rel="noreferrer">在线 Demo</a>
+            </span>
+          </div>
+          <small>本项目仅用于作品集展示，页面中的用户、订单、物流轨迹及智能推荐均为模拟数据。</small>
+        </div>
+      </Footer>
     </Layout>
   );
 }
