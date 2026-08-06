@@ -13,6 +13,40 @@
 
 > 在线页面和仓库代码均用于求职作品集展示，项目中的用户、订单、运单及分析结果均为模拟数据。
 
+## 页面展示
+
+### 个人版
+
+![个人版首页](./docs/screenshots/personal-home.png)
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/my-parcels.png" alt="我的快递" />
+      <br /><sub><b>我的快递：</b>集中查看跨平台包裹、状态与待处理事项。</sub>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/exceptions.png" alt="异常提醒" />
+      <br /><sub><b>异常提醒：</b>按风险展示异常原因、最新节点与处理入口。</sub>
+    </td>
+  </tr>
+</table>
+
+### 商家版
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./docs/screenshots/merchant-home.png" alt="商家版首页" />
+      <br /><sub><b>商家工作台：</b>汇总待发货、取件安排、异常与成本指标。</sub>
+    </td>
+    <td width="50%">
+      <img src="./docs/screenshots/merchant-recommend.png" alt="智能选快递" />
+      <br /><sub><b>智能选快递：</b>综合价格、时效与稳定性模拟生成承运组合。</sub>
+    </td>
+  </tr>
+</table>
+
 ## 项目亮点
 
 - 双角色工作台：支持个人版与商家版一键切换，并根据角色展示不同的业务导航。
