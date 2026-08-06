@@ -15,6 +15,12 @@
 
 ## 页面展示
 
+### 核心交互：紧急异常提醒
+
+![紧急异常提醒弹窗](./docs/screenshots/urgent-exception-modal.png)
+
+弹窗聚合紧急与关注事项，展示异常影响、当前建议、联系对象和下一步处理入口，让用户不必先理解复杂物流状态，也能快速采取行动。
+
 ### 个人版
 
 ![个人版首页](./docs/screenshots/personal-home.png)
